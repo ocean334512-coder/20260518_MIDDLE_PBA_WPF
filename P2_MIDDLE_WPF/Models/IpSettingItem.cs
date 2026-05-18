@@ -1,0 +1,32 @@
+using System.ComponentModel;
+
+namespace P2_MIDDLE_WPF.Models
+{
+    public class IpSettingItem : INotifyPropertyChanged
+    {
+        private bool _enable;
+        private string _check = "";
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public int No { get; set; }
+        public string Board { get; set; }
+        public string IpAddress { get; set; }
+        public string Port { get; set; }
+
+        public bool Enable
+        {
+            get => _enable;
+            set { _enable = value; Notify(nameof(Enable)); }
+        }
+
+        public string Check
+        {
+            get => _check;
+            set { _check = value; Notify(nameof(Check)); }
+        }
+
+        private void Notify(string prop) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+    }
+}

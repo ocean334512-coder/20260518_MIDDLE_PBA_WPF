@@ -1,0 +1,397 @@
+<Window x:Class="P2_MIDDLE_WPF.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="P2 MIDDLE"
+        Width="1420" Height="860"
+        MinWidth="1200" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="맑은 고딕" FontSize="12"
+        Background="#EFF2FA">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="54"/>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Toolbar ===== -->
+        <Border Grid.Row="0" Background="#2C3E55">
+            <DockPanel Margin="12,0">
+                <!-- Right: toolbar buttons (declare before left to dock correctly) -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnCom" Content="COM"
+                            Style="{StaticResource BtnTool}"
+                            Width="70" Height="34" Margin="0,0,6,0"
+                            Click="BtnCom_Click"/>
+                    <Button x:Name="btnSetting" Content="SETTING"
+                            Style="{StaticResource BtnTool}"
+                            Width="86" Height="34" Margin="0,0,6,0"
+                            Click="BtnSetting_Click"/>
+                    <Button x:Name="btnManual" Content="MANUAL"
+                            Style="{StaticResource BtnTool}"
+                            Width="86" Height="34"/>
+                </StackPanel>
+
+                <!-- Left: logo + LOT NO + MODEL -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#4A6FA5" CornerRadius="6"
+                            Padding="12,5" Margin="0,0,18,0">
+                        <TextBlock Text="ITM" Foreground="White"
+                                   FontWeight="Bold" FontSize="15"/>
+                    </Border>
+                    <TextBlock Text="LOT NO" Foreground="#8AABCC"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Border Background="#3D5068" CornerRadius="5"
+                            BorderBrush="#5070A0" BorderThickness="1"
+                            Margin="0,0,16,0">
+                        <TextBox x:Name="txtLotNo" Width="160" Height="28"
+                                 Background="Transparent" Foreground="White"
+                                 BorderThickness="0" Padding="6,2"
+                                 VerticalContentAlignment="Center"
+                                 CaretBrush="White"/>
+                    </Border>
+                    <TextBlock Text="MODEL" Foreground="#8AABCC"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Border Background="#3D5068" CornerRadius="5"
+                            BorderBrush="#5070A0" BorderThickness="1">
+                        <TextBox x:Name="txtModel" Width="160" Height="28"
+                                 Background="Transparent" Foreground="White"
+                                 BorderThickness="0" Padding="6,2"
+                                 VerticalContentAlignment="Center"
+                                 CaretBrush="White"/>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Recipe Bar ===== -->
+        <Border Grid.Row="1" Background="#D8E4F4"
+                BorderBrush="#B8CBE4" BorderThickness="0,0,0,1">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="RECIPE PATH"
+                           Foreground="#445577" VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+                <Border Grid.Column="1" Background="White" CornerRadius="5"
+                        BorderBrush="#C0D4EC" BorderThickness="1"
+                        VerticalAlignment="Center" Height="28" Margin="0,0,14,0">
+                    <TextBlock x:Name="lblRecipePath" Text="(파일을 선택하세요)"
+                               Foreground="#99AABB" Padding="8,0"
+                               VerticalAlignment="Center" FontSize="11"/>
+                </Border>
+                <TextBlock Grid.Column="2" Text="RECIPE FILE"
+                           Foreground="#445577" VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+                <Button Grid.Column="3" Content="SELECT RECIPE"
+                        Style="{StaticResource BtnPrimary}"
+                        Width="120" Height="28" Margin="0,0,4,0"
+                        Click="BtnSelectRecipe_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== Main Content ===== -->
+        <Grid Grid.Row="2" Margin="8,8,8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="1"/>
+                <ColumnDefinition Width="310" MinWidth="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ======= LEFT PANEL ======= -->
+            <Grid Grid.Column="0" Margin="0,0,8,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="72"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- PASS / FAIL Banner -->
+                <Border Grid.Row="0" x:Name="borderResult"
+                        Background="#6E9DC4" CornerRadius="10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="12"
+                                          ShadowDepth="3" Opacity="0.4" Direction="270"/>
+                    </Border.Effect>
+                    <TextBlock x:Name="lblResult" Text="STAND  BY"
+                               Foreground="White" FontWeight="Bold" FontSize="30"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- DataGrid Card -->
+                <Border Grid.Row="2" CornerRadius="10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="28"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Merged Group Header overlay -->
+                            <Grid Grid.Row="0" x:Name="mergedHeaderGrid"
+                                  Background="#8BB8E8" HorizontalAlignment="Left">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform x:Name="headerTranslate"/>
+                                </Grid.RenderTransform>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="592"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" BorderBrush="#6A9BC8" BorderThickness="0,0,1,0">
+                                    <TextBlock Text="ITEM" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Column="1" BorderBrush="#6A9BC8" BorderThickness="0,0,1,0">
+                                    <TextBlock Text="COM" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Column="2" BorderBrush="#6A9BC8" BorderThickness="0,0,1,0">
+                                    <TextBlock Text="MAIN CON" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Column="3" BorderBrush="#6A9BC8" BorderThickness="0,0,1,0">
+                                    <TextBlock Text="TOP CON" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Column="4" BorderBrush="#6A9BC8" BorderThickness="0,0,1,0">
+                                    <TextBlock Text="CART CON" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Column="5">
+                                    <TextBlock Text="COMPONENT" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Test Result DataGrid -->
+                            <DataGrid Grid.Row="1" x:Name="dgResult" IsReadOnly="True"
+                                      Loaded="DgResult_Loaded">
+                                <DataGrid.Columns>
+                                    <!-- ITEM (80px: 44+36) -->
+                                    <DataGridTextColumn Header="Item"   Width="44" Binding="{Binding Item}"    IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Sub"    Width="36" Binding="{Binding SubItem}" IsReadOnly="True"/>
+                                    <!-- COM (70px) -->
+                                    <DataGridTextColumn Header="Press"  Width="70" Binding="{Binding Pressure}" IsReadOnly="True"/>
+                                    <!-- MAIN CON (80px: 40+40) -->
+                                    <DataGridTextColumn Header="Short"  Width="40" Binding="{Binding McShort}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Open"   Width="40" Binding="{Binding McOpen}"  IsReadOnly="True"/>
+                                    <!-- TOP CON (80px: 40+40) -->
+                                    <DataGridTextColumn Header="Short"  Width="40" Binding="{Binding TcShort}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Open"   Width="40" Binding="{Binding TcOpen}"  IsReadOnly="True"/>
+                                    <!-- CART CON (80px: 40+40) -->
+                                    <DataGridTextColumn Header="Short"  Width="40" Binding="{Binding CcShort}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="Open"   Width="40" Binding="{Binding CcOpen}"  IsReadOnly="True"/>
+                                    <!-- COMPONENT (592px: 12 cols) -->
+                                    <DataGridTextColumn Header="R202"   Width="48" Binding="{Binding R202}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="R203"   Width="48" Binding="{Binding R203}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="R204a"  Width="48" Binding="{Binding R204a}"  IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="R204b"  Width="48" Binding="{Binding R204b}"  IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="R205"   Width="48" Binding="{Binding R205}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="R207"   Width="48" Binding="{Binding R207}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="RT201"  Width="52" Binding="{Binding RT201}"  IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="C203"   Width="52" Binding="{Binding C203}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="C204-6" Width="56" Binding="{Binding C204_6}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="C207"   Width="48" Binding="{Binding C207}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="C208"   Width="48" Binding="{Binding C208}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="L201"   Width="48" Binding="{Binding L201}"   IsReadOnly="True"/>
+                                </DataGrid.Columns>
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Result}" Value="OK">
+                                                <Setter Property="Background" Value="#D4F0E0"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Result}" Value="FAIL">
+                                                <Setter Property="Background" Value="#FAE0E0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <!-- Log Area Card -->
+                <Border Grid.Row="4" x:Name="borderLog" Height="160" CornerRadius="10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="10"
+                                          ShadowDepth="3" Opacity="0.3" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="#1C2838">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#243344"
+                                    BorderBrush="#344C66" BorderThickness="0,0,0,1"
+                                    Padding="10,5">
+                                <TextBlock Text="LOG" Foreground="#6AACCC"
+                                           FontWeight="Bold" FontSize="11"/>
+                            </Border>
+                            <RichTextBox x:Name="rtbLog"
+                                         Background="#1C2838" Foreground="#88CCDD"
+                                         BorderThickness="0" Padding="8,4"
+                                         FontSize="11" FontFamily="Consolas"
+                                         IsReadOnly="True"
+                                         VerticalScrollBarVisibility="Auto"/>
+                        </DockPanel>
+                    </Border>
+                </Border>
+            </Grid>
+
+            <!-- Separator -->
+            <Border Grid.Column="1" Background="#C8D8EC"/>
+
+            <!-- ======= RIGHT PANEL ======= -->
+            <Grid Grid.Column="2" Margin="8,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- START / STOP buttons -->
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Button Grid.Row="0" x:Name="btnStart" Content="START"
+                            Style="{StaticResource BtnStart}"
+                            FontSize="26" FontWeight="Bold"
+                            Click="BtnStart_Click"/>
+                    <Button Grid.Row="2" x:Name="btnStop" Content="STOP"
+                            Style="{StaticResource BtnStop}"
+                            FontSize="26" FontWeight="Bold"
+                            IsEnabled="False"
+                            Click="BtnStop_Click"/>
+                </Grid>
+
+                <!-- Status display -->
+                <Border Grid.Row="2" x:Name="borderStatus"
+                        Background="#6E9DC4" CornerRadius="8">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="8"
+                                          ShadowDepth="2" Opacity="0.3" Direction="270"/>
+                    </Border.Effect>
+                    <TextBlock x:Name="lblStatus" Text="STAND BY"
+                               Foreground="White" FontWeight="Bold" FontSize="17"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- TOTAL COUNT Card -->
+                <Border Grid.Row="4" CornerRadius="10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="10"
+                                          ShadowDepth="3" Opacity="0.3" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="12,7" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="TOTAL COUNT" Foreground="White"
+                                           FontWeight="Bold" FontSize="12"/>
+                            </Border>
+                            <Grid Margin="10,10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="34"/>
+                                    <RowDefinition Height="6"/>
+                                    <RowDefinition Height="34"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="46"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- GOOD -->
+                                <Border Grid.Row="0" Grid.Column="0"
+                                        Background="#3DAA6E" CornerRadius="5" Margin="0,2,4,2">
+                                    <TextBlock Text="GOOD" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1"
+                                        Background="#EEF9F3" CornerRadius="5" Margin="0,2,3,2">
+                                    <TextBlock x:Name="lblGoodCount" Text="0"
+                                               Foreground="#287A4C" FontWeight="Bold" FontSize="15"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="2"
+                                        Background="#EEF9F3" CornerRadius="5" Margin="3,2,0,2">
+                                    <TextBlock x:Name="lblGoodRate" Text="0.00%"
+                                               Foreground="#287A4C" FontWeight="Bold" FontSize="12"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- NG -->
+                                <Border Grid.Row="2" Grid.Column="0"
+                                        Background="#CC4444" CornerRadius="5" Margin="0,2,4,2">
+                                    <TextBlock Text="NG" Foreground="White" FontWeight="Bold"
+                                               FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="1"
+                                        Background="#FDF0F0" CornerRadius="5" Margin="0,2,3,2">
+                                    <TextBlock x:Name="lblNgCount" Text="0"
+                                               Foreground="#AA2222" FontWeight="Bold" FontSize="15"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="2"
+                                        Background="#FDF0F0" CornerRadius="5" Margin="3,2,0,2">
+                                    <TextBlock x:Name="lblNgRate" Text="0.00%"
+                                               Foreground="#AA2222" FontWeight="Bold" FontSize="12"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <!-- LOG SETTING Card -->
+                <Border Grid.Row="6" CornerRadius="10" Margin="0,0,0,4">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="10"
+                                          ShadowDepth="3" Opacity="0.3" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="12,7" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="LOG SETTING" Foreground="White"
+                                           FontWeight="Bold" FontSize="12"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" Margin="10,8">
+                                <Button x:Name="btnLogShow" Content="LOG HIDE"
+                                        Style="{StaticResource BtnCheck}"
+                                        Width="100" Height="30" Margin="0,0,6,0"
+                                        Click="BtnLogShow_Click"/>
+                                <Button x:Name="btnLogClear" Content="CLEAR"
+                                        Style="{StaticResource BtnSecondary}"
+                                        Width="76" Height="30"
+                                        Click="BtnLogClear_Click"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

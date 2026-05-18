@@ -1,0 +1,90 @@
+<Window x:Class="P2_MIDDLE_WPF.Windows.SerialSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Serial Port Setting"
+        Width="380" Height="340"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="맑은 고딕" FontSize="12"
+        Background="#EFF2FA">
+
+    <Grid Margin="16,14,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 카드 -->
+        <Border Grid.Row="0" CornerRadius="12" Margin="2,2,4,4">
+            <Border.Effect>
+                <DropShadowEffect Color="#B8C8DC" BlurRadius="14"
+                                  ShadowDepth="4" Opacity="0.4" Direction="270"/>
+            </Border.Effect>
+            <Border CornerRadius="12" ClipToBounds="True" Background="White">
+                <DockPanel>
+                    <!-- 카드 헤더 (장치명) -->
+                    <Border DockPanel.Dock="Top" Background="#7EA8D8" Padding="16,10"
+                            BorderBrush="White" BorderThickness="0,0,0,2">
+                        <TextBlock x:Name="lblDeviceName" Text="[Device] Port Setting"
+                                   Foreground="White" FontWeight="Bold" FontSize="13"/>
+                    </Border>
+
+                    <!-- 입력 폼 -->
+                    <Grid Margin="16,14,16,14">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="36"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Comm Port -->
+                        <TextBlock Text="Comm Port" Grid.Row="0" Grid.Column="0"
+                                   Foreground="#445577" VerticalAlignment="Center"/>
+                        <Border Grid.Row="0" Grid.Column="1" CornerRadius="6"
+                                BorderBrush="#C8D8EC" BorderThickness="1"
+                                VerticalAlignment="Center" Height="30">
+                            <ComboBox x:Name="cboxCommPort" BorderThickness="0"
+                                      Background="Transparent" Padding="6,2"
+                                      VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Baudrate -->
+                        <TextBlock Text="Baudrate" Grid.Row="1" Grid.Column="0"
+                                   Foreground="#445577" VerticalAlignment="Center"/>
+                        <Border Grid.Row="1" Grid.Column="1" CornerRadius="6"
+                                BorderBrush="#C8D8EC" BorderThickness="1"
+                                VerticalAlignment="Center" Height="30">
+                            <ComboBox x:Name="cboxBaudrate" BorderThickness="0"
+                                      Background="Transparent" Padding="6,2"
+                                      VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Enable -->
+                        <CheckBox x:Name="chkEnable" Content="Enable this Comm Port"
+                                  Grid.Row="3" Grid.ColumnSpan="2"
+                                  Foreground="#445577" VerticalAlignment="Center"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Border>
+
+        <!-- 버튼 -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnOk" Content="OK"
+                    Style="{StaticResource BtnPrimary}"
+                    Width="120" Height="38" Margin="0,0,8,0"
+                    Click="BtnOk_Click"/>
+            <Button x:Name="btnCancel" Content="Cancel"
+                    Style="{StaticResource BtnSecondary}"
+                    Width="120" Height="38"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

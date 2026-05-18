@@ -1,0 +1,555 @@
+<Window x:Class="P2_MIDDLE_WPF.Windows.SettingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:P2_MIDDLE_WPF.Models"
+        Title="SETTING"
+        Width="1320" Height="900"
+        MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        FontFamily="맑은 고딕" FontSize="12"
+        Background="#EFF2FA">
+
+    <Window.Resources>
+        <Style x:Key="OsRowStyle" TargetType="DataGridRow">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RowState}"
+                             Value="{x:Static models:RowTestState.Fail}">
+                    <Setter Property="Background" Value="#FFDDDD"/>
+                    <Setter Property="Foreground" Value="#881111"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding RowState}"
+                             Value="{x:Static models:RowTestState.Pass}">
+                    <Setter Property="Background" Value="#D8F5E5"/>
+                    <Setter Property="Foreground" Value="#115522"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="54"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="52"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Header ===== -->
+        <Border Grid.Row="0" Background="#2C3E55">
+            <DockPanel Margin="16,0">
+                <TextBlock DockPanel.Dock="Left" Text="SETTING"
+                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Scrollable Content ===== -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="12,10,12,4">
+
+                <!-- ===== Card 1: TEST ITEMS ===== -->
+                <Border CornerRadius="10" Margin="0,0,0,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="14,9" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="TEST ITEMS" Foreground="White"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Border>
+
+                            <!-- Two sub-cards side by side -->
+                            <StackPanel Orientation="Horizontal" Margin="12,10,12,12">
+
+                                <!-- O/S TEST sub-card -->
+                                <Border CornerRadius="9" Background="#F2F7FF"
+                                        BorderBrush="#C0D4EC" BorderThickness="1"
+                                        Margin="0,0,10,0">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Top" CornerRadius="8,8,0,0"
+                                                Background="#A8C4DC" Padding="14,7">
+                                            <TextBlock Text="O/S TEST" FontWeight="Bold"
+                                                       FontSize="12" Foreground="#1C2A40"/>
+                                        </Border>
+                                        <Grid Margin="16,12,16,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="110"/>
+                                                <ColumnDefinition Width="110"/>
+                                                <ColumnDefinition Width="130"/>
+                                            </Grid.ColumnDefinitions>
+                                            <!-- MAIN CON -->
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="MAIN CON" FontWeight="Bold" FontSize="11"
+                                                           Foreground="#445577" Margin="0,0,0,8"/>
+                                                <CheckBox x:Name="chkMcOpen"  Content="OPEN"  Foreground="#445577" Margin="0,3"/>
+                                                <CheckBox x:Name="chkMcShort" Content="SHORT" Foreground="#445577" Margin="0,3"/>
+                                            </StackPanel>
+                                            <!-- TOP CON -->
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="TOP CON" FontWeight="Bold" FontSize="11"
+                                                           Foreground="#445577" Margin="0,0,0,8"/>
+                                                <CheckBox x:Name="chkTcOpen"  Content="OPEN"  Foreground="#445577" Margin="0,3"/>
+                                                <CheckBox x:Name="chkTcShort" Content="SHORT" Foreground="#445577" Margin="0,3"/>
+                                            </StackPanel>
+                                            <!-- CARTRIDGE CON -->
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="CARTRIDGE CON" FontWeight="Bold" FontSize="11"
+                                                           Foreground="#445577" Margin="0,0,0,8"/>
+                                                <CheckBox x:Name="chkCcOpen"  Content="OPEN"  Foreground="#445577" Margin="0,3"/>
+                                                <CheckBox x:Name="chkCcShort" Content="SHORT" Foreground="#445577" Margin="0,3"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DockPanel>
+                                </Border>
+
+                                <!-- COMPONENT / DIODE sub-card -->
+                                <Border CornerRadius="9" Background="#F2F7FF"
+                                        BorderBrush="#C0D4EC" BorderThickness="1">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Top" CornerRadius="8,8,0,0"
+                                                Background="#A8C4DC" Padding="14,7">
+                                            <TextBlock Text="COMPONENT / DIODE" FontWeight="Bold"
+                                                       FontSize="12" Foreground="#1C2A40"/>
+                                        </Border>
+                                        <StackPanel Margin="20,14">
+                                            <CheckBox x:Name="chkRlc"   Content="RLC"   Foreground="#445577" Margin="0,5"/>
+                                            <CheckBox x:Name="chkDiode" Content="DIODE" Foreground="#445577" Margin="0,5"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <!-- ===== Card 2: O/S TEST DataGrids ===== -->
+                <Border CornerRadius="10" Margin="0,0,0,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="14,9" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="O/S TEST" Foreground="White"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Border>
+
+                            <Grid Margin="10,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- MAIN CON Panel -->
+                                <Border Grid.Column="0" CornerRadius="8" Background="#F2F7FF"
+                                        BorderBrush="#C0D4EC" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="250"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" CornerRadius="7,7,0,0"
+                                                Background="#A8C4DC" Padding="12,7">
+                                            <TextBlock Text="MAIN CON" FontWeight="Bold"
+                                                       FontSize="12" Foreground="#1C2A40"/>
+                                        </Border>
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,8,10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="COUNT" FontWeight="Bold" FontSize="11"
+                                                       Foreground="#445577" VerticalAlignment="Center"
+                                                       Margin="0,0,8,0"/>
+                                            <Border CornerRadius="5" BorderBrush="#C0D4EC" BorderThickness="1"
+                                                    VerticalAlignment="Center">
+                                                <TextBox x:Name="txtCon1Count" Text="26" BorderThickness="0"
+                                                         Width="70" Padding="6,4" VerticalContentAlignment="Center"/>
+                                            </Border>
+                                            <Button Content="SET" Style="{StaticResource BtnPrimary}"
+                                                    Width="52" Height="28" Margin="8,0,4,0"
+                                                    Click="BtnCon1Set_Click"/>
+                                            <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                                    Width="56" Height="28" Margin="0,0,8,0"
+                                                    Click="BtnCon1Test_Click"/>
+                                            <Border x:Name="borderCon1Result" Background="#C8D8EC" CornerRadius="5"
+                                                    Padding="10,4" VerticalAlignment="Center" MinWidth="60">
+                                                <TextBlock x:Name="lblCon1Result" Text="-" FontWeight="Bold"
+                                                           FontSize="11" Foreground="White" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <DataGrid Grid.Row="2" x:Name="dgCon1" Margin="6,0,6,6"
+                                                  RowStyle="{StaticResource OsRowStyle}">
+                                            <DataGrid.Columns>
+                                                <DataGridTemplateColumn Header="Check" Width="58">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding Check, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTextColumn Header="Num"       Width="46" Binding="{Binding Num}"      IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="Short Pin" Width="*"  Binding="{Binding ShortPin}"/>
+                                                <DataGridTextColumn Header="Open Pin"  Width="*"  Binding="{Binding OpenPin}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Border>
+
+                                <!-- TOP CON Panel -->
+                                <Border Grid.Column="2" CornerRadius="8" Background="#F2F7FF"
+                                        BorderBrush="#C0D4EC" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="250"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" CornerRadius="7,7,0,0"
+                                                Background="#A8C4DC" Padding="12,7">
+                                            <TextBlock Text="TOP CON" FontWeight="Bold"
+                                                       FontSize="12" Foreground="#1C2A40"/>
+                                        </Border>
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,8,10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="COUNT" FontWeight="Bold" FontSize="11"
+                                                       Foreground="#445577" VerticalAlignment="Center"
+                                                       Margin="0,0,8,0"/>
+                                            <Border CornerRadius="5" BorderBrush="#C0D4EC" BorderThickness="1"
+                                                    VerticalAlignment="Center">
+                                                <TextBox x:Name="txtCon2Count" Text="16" BorderThickness="0"
+                                                         Width="70" Padding="6,4" VerticalContentAlignment="Center"/>
+                                            </Border>
+                                            <Button Content="SET" Style="{StaticResource BtnPrimary}"
+                                                    Width="52" Height="28" Margin="8,0,4,0"
+                                                    Click="BtnCon2Set_Click"/>
+                                            <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                                    Width="56" Height="28" Margin="0,0,8,0"
+                                                    Click="BtnCon2Test_Click"/>
+                                            <Border x:Name="borderCon2Result" Background="#C8D8EC" CornerRadius="5"
+                                                    Padding="10,4" VerticalAlignment="Center" MinWidth="60">
+                                                <TextBlock x:Name="lblCon2Result" Text="-" FontWeight="Bold"
+                                                           FontSize="11" Foreground="White" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <DataGrid Grid.Row="2" x:Name="dgCon2" Margin="6,0,6,6"
+                                                  RowStyle="{StaticResource OsRowStyle}">
+                                            <DataGrid.Columns>
+                                                <DataGridTemplateColumn Header="Check" Width="58">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding Check, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTextColumn Header="Num"       Width="46" Binding="{Binding Num}"      IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="Short Pin" Width="*"  Binding="{Binding ShortPin}"/>
+                                                <DataGridTextColumn Header="Open Pin"  Width="*"  Binding="{Binding OpenPin}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Border>
+
+                                <!-- CARTRIDGE CON Panel -->
+                                <Border Grid.Column="4" CornerRadius="8" Background="#F2F7FF"
+                                        BorderBrush="#C0D4EC" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="250"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" CornerRadius="7,7,0,0"
+                                                Background="#A8C4DC" Padding="12,7">
+                                            <TextBlock Text="CARTRIDGE CON" FontWeight="Bold"
+                                                       FontSize="12" Foreground="#1C2A40"/>
+                                        </Border>
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,8,10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="COUNT" FontWeight="Bold" FontSize="11"
+                                                       Foreground="#445577" VerticalAlignment="Center"
+                                                       Margin="0,0,8,0"/>
+                                            <Border CornerRadius="5" BorderBrush="#C0D4EC" BorderThickness="1"
+                                                    VerticalAlignment="Center">
+                                                <TextBox x:Name="txtCon3Count" Text="16" BorderThickness="0"
+                                                         Width="70" Padding="6,4" VerticalContentAlignment="Center"/>
+                                            </Border>
+                                            <Button Content="SET" Style="{StaticResource BtnPrimary}"
+                                                    Width="52" Height="28" Margin="8,0,4,0"
+                                                    Click="BtnCon3Set_Click"/>
+                                            <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                                    Width="56" Height="28" Margin="0,0,8,0"
+                                                    Click="BtnCon3Test_Click"/>
+                                            <Border x:Name="borderCon3Result" Background="#C8D8EC" CornerRadius="5"
+                                                    Padding="10,4" VerticalAlignment="Center" MinWidth="60">
+                                                <TextBlock x:Name="lblCon3Result" Text="-" FontWeight="Bold"
+                                                           FontSize="11" Foreground="White" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <DataGrid Grid.Row="2" x:Name="dgCon3" Margin="6,0,6,6"
+                                                  RowStyle="{StaticResource OsRowStyle}">
+                                            <DataGrid.Columns>
+                                                <DataGridTemplateColumn Header="Check" Width="58">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding Check, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTextColumn Header="Num"       Width="46" Binding="{Binding Num}"      IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="Short Pin" Width="*"  Binding="{Binding ShortPin}"/>
+                                                <DataGridTextColumn Header="Open Pin"  Width="*"  Binding="{Binding OpenPin}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <!-- ===== Card 3: CON TO CON ===== -->
+                <Border CornerRadius="10" Margin="0,0,0,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="14,9" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="CON TO CON" Foreground="White"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Border>
+
+                            <!-- Toolbar -->
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                                        Margin="10,8,10,4" VerticalAlignment="Center">
+                                <Button Content="+ ADD" Style="{StaticResource BtnPrimary}"
+                                        Width="64" Height="28" Margin="0,0,4,0"
+                                        Click="BtnConToConAdd_Click"/>
+                                <Button Content="- DEL" Style="{StaticResource BtnSecondary}"
+                                        Width="64" Height="28" Margin="0,0,16,0"
+                                        Click="BtnConToConDel_Click"/>
+                                <CheckBox x:Name="chkCtcOpen"  Content="OPEN"  Foreground="#445577"
+                                          VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <CheckBox x:Name="chkCtcShort" Content="SHORT" Foreground="#445577"
+                                          VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                        Width="56" Height="28" Margin="0,0,8,0"
+                                        Click="BtnConToConTest_Click"/>
+                                <Border x:Name="borderCtcResult" Background="#C8D8EC" CornerRadius="5"
+                                        Padding="10,4" VerticalAlignment="Center" MinWidth="60">
+                                    <TextBlock x:Name="lblCtcResult" Text="-" FontWeight="Bold"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- DataGrid -->
+                            <DataGrid x:Name="dgConToCon" Margin="10,4,10,10" Height="220"
+                                      RowStyle="{StaticResource OsRowStyle}"
+                                      CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Check" Width="58">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Check, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Main CON" Width="82"  Binding="{Binding MainCon}"/>
+                                    <DataGridTextColumn Header="Main PIN" Width="82"  Binding="{Binding MainPin}"/>
+                                    <DataGridTextColumn Header="Test CON" Width="82"  Binding="{Binding TestCon}"/>
+                                    <DataGridTextColumn Header="Test Pins" Width="*"  Binding="{Binding TestPins}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <!-- ===== Card 4: PRESSURE ===== -->
+                <Border CornerRadius="10" Margin="0,0,0,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="14,9" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="PRESSURE" Foreground="White"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" Margin="16,14,16,14"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="I2C 센서 ID 검사" FontWeight="Bold" FontSize="12"
+                                           Foreground="#445577" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                        Width="72" Height="30" Margin="0,0,10,0"
+                                        Click="BtnPressureTest_Click"/>
+                                <Border x:Name="borderPressureResult" Background="#C8D8EC"
+                                        CornerRadius="5" Padding="14,5" VerticalAlignment="Center" MinWidth="70">
+                                    <TextBlock x:Name="lblPressureResult" Text="-" FontWeight="Bold"
+                                               FontSize="12" Foreground="White" HorizontalAlignment="Center"/>
+                                </Border>
+                                <TextBlock x:Name="lblPressureSensorId" Text="" FontSize="11"
+                                           Foreground="#5577AA" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <!-- ===== Card 5: LCR TEST ===== -->
+                <Border CornerRadius="10" Margin="0,0,0,4">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0C4DC" BlurRadius="14"
+                                          ShadowDepth="4" Opacity="0.35" Direction="270"/>
+                    </Border.Effect>
+                    <Border CornerRadius="10" ClipToBounds="True" Background="White">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#7EA8D8"
+                                    Padding="14,9" BorderBrush="White" BorderThickness="0,0,0,2">
+                                <TextBlock Text="LCR TEST" Foreground="White"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Border>
+                            <DataGrid x:Name="dgSpec" Margin="10,8,10,10" Height="300"
+                                      CanUserAddRows="False" CanUserDeleteRows="False"
+                                      SelectionUnit="FullRow">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.Columns>
+                                    <!-- 기본 정보 -->
+                                    <DataGridTextColumn Header="No"   Width="36" Binding="{Binding No}"   IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="TEST" Width="80" Binding="{Binding Test}" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="ITEM" Width="*"  Binding="{Binding Item}" IsReadOnly="True"/>
+
+                                    <!-- SW 입력 (릴레이 스위치) -->
+                                    <DataGridTextColumn Header="SW" Width="110" Binding="{Binding SwInput}"
+                                                        EditingElementStyle="{x:Null}">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="ToolTip" Value="릴레이 스위치 번호 (예: 1,3,5)"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- LCR TYPE (R/L/C) -->
+                                    <DataGridTemplateColumn Header="TYPE" Width="64">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding LcrType}" HorizontalAlignment="Center"
+                                                           FontWeight="Bold" Foreground="#336699"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellEditingTemplate>
+                                            <DataTemplate>
+                                                <ComboBox SelectedItem="{Binding LcrType, UpdateSourceTrigger=PropertyChanged}"
+                                                          BorderThickness="0">
+                                                    <ComboBoxItem>R</ComboBoxItem>
+                                                    <ComboBoxItem>L</ComboBoxItem>
+                                                    <ComboBoxItem>C</ComboBoxItem>
+                                                </ComboBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellEditingTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- SPEC 값 -->
+                                    <DataGridTextColumn Header="SETTING" Width="78" Binding="{Binding Setting}"/>
+                                    <DataGridTextColumn Header="MIN"     Width="78" Binding="{Binding Min}"/>
+                                    <DataGridTextColumn Header="MAX"     Width="78" Binding="{Binding Max}"/>
+
+                                    <!-- TEST 버튼 -->
+                                    <DataGridTemplateColumn Header="TEST" Width="60" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="TEST" Style="{StaticResource BtnCheck}"
+                                                        Height="24" Margin="2" Padding="4,2"
+                                                        Click="BtnLcrRowTest_Click"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 결과 -->
+                                    <DataGridTemplateColumn Header="결과" Width="60" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="3" Padding="4,2" Margin="2">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#C8D8EC"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding TestState}"
+                                                                             Value="{x:Static models:RowTestState.Pass}">
+                                                                    <Setter Property="Background" Value="#3DAA6E"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding TestState}"
+                                                                             Value="{x:Static models:RowTestState.Fail}">
+                                                                    <Setter Property="Background" Value="#CC4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock Text="{Binding TestStateText}" FontWeight="Bold"
+                                                               FontSize="10" Foreground="White"
+                                                               HorizontalAlignment="Center"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 측정값 -->
+                                    <DataGridTextColumn Header="측정값" Width="100"
+                                                        Binding="{Binding MeasuredValue}" IsReadOnly="True">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                                <Setter Property="Foreground" Value="#336699"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== Footer ===== -->
+        <Border Grid.Row="2" Background="#EEF2FA"
+                BorderBrush="#C8D4E8" BorderThickness="0,1,0,0">
+            <DockPanel Margin="12,0">
+                <Button DockPanel.Dock="Left" Content="통신 LOG"
+                        Style="{StaticResource BtnCheck}"
+                        Width="100" Height="36"
+                        Click="BtnCommLog_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button Content="LOAD" Style="{StaticResource BtnSecondary}"
+                            Width="120" Height="36" Margin="0,0,8,0"
+                            Click="BtnLoad_Click"/>
+                    <Button Content="SAVE" Style="{StaticResource BtnPrimary}"
+                            Width="120" Height="36" Margin="0,0,8,0"
+                            Click="BtnSave_Click"/>
+                    <Button Content="CANCEL" Style="{StaticResource BtnSecondary}"
+                            Width="120" Height="36"
+                            Click="BtnClose_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
